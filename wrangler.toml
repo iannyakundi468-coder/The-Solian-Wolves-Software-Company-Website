@@ -1,0 +1,12 @@
+name = "solian-wolves-site"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "solian-wolves-website-db"
+database_id = "7b61d4a0-f78c-4970-bf48-840c859109d8"
+
+[vars]
+MAIL_TO = "hello@solianwolves.com"
+MAIL_FROM = "Solian Wolves Website <no-reply@solianwolves.com>"
