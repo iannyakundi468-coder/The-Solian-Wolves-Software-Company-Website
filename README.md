@@ -18,3 +18,4 @@ Pushing to the `main` branch publishes the site automatically. No build step is 
 ## Test the form after a deploy
 `curl -X POST https://solian-wolves-site.pages.dev/api/quote -H "content-type: application/json" -d '{"name":"Test","email":"test@example.com","details":"Testing the quote form"}'`
 Expect `{"ok":true}`, a new row in D1 and an email at hello@solianwolves.com.
+# The-Solian-Wolves-Software-Company-Website
