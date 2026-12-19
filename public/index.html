@@ -8,95 +8,62 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--fg:#111;--mut:#5c6068;--line:#e4e5e8;--card:#f5f5f6;--acc:#2f5fb0;--logo:invert(1);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f4f4f5;--mut:#a1a5ad;--line:#26282d;--card:#111214;--acc:#7ca4ec;--logo:none}}
-:root[data-theme="dark"]{--bg:#000;--fg:#f4f4f5;--mut:#a1a5ad;--line:#26282d;--card:#111214;--acc:#7ca4ec;--logo:none}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:700;max-width:14em}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:600;margin-bottom:.5em}
-h3{font-size:1.1rem;font-weight:600;margin-bottom:.35em}
-p{margin:0 0 1em;max-width:62ch}
-a{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none;font:600 .95rem Montserrat,sans-serif}
-.logo{width:36px;height:36px;filter:var(--logo)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.95rem}
-nav a:hover,nav a.on{color:var(--fg);background:var(--card)}
-.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:12px 24px;border-radius:99px;font:500 1rem Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn.alt{background:none;color:var(--fg);border:1px solid var(--line)}
-.btn:hover{opacity:.85}
-.view{display:none;padding:72px 0 96px}.view.on{display:block}
-.hero{padding-top:96px}
-.hero p{font-size:1.2rem;color:var(--mut);margin:24px 0 32px}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap}
-.hero-mark{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
-.hero-mark .logo{order:2;width:min(260px,24vw);height:auto;justify-self:end}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:32px}
-.card{background:var(--card);border-radius:16px;padding:24px}
-.card p{color:var(--mut);margin:0;font-size:.97rem}
-.split{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.split>.card{align-self:start}
-.sec{margin-top:96px}
-.av{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 1rem Montserrat,sans-serif;margin-bottom:16px}
-.role{color:var(--acc);font-size:.9rem;margin-bottom:8px}
-.note{color:var(--mut);font-size:.9rem}
-label{display:block;font-size:.9rem;margin:0 0 6px;color:var(--mut)}
-input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.f{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.f .full{grid-column:1/-1}
-#msg{margin-top:16px;color:var(--acc)}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--mut);margin-right:16px}
-.cta{background:var(--card);border-radius:24px;padding:48px 32px;margin-top:96px}
-@media(max-width:720px){header .wrap{height:auto;padding:10px 24px;flex-wrap:wrap}.hero-mark .logo{display:none}}
-@media(prefers-reduced-motion:no-preference){.view.on{animation:in .35s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="#home"><img class="logo" data-logo alt="" width="36" height="36">The Solian Wolves</a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
 
 <section class="view hero" id="home"><div class="wrap">
 <div class="hero-mark"><img class="logo" data-logo alt="The Solian Wolves wolf mark" width="300" height="300">
-<h1>Trust Us?.No! But the numbers though...</h1></div>
+<h1>Custom software. Built by a pack you can trust.</h1></div>
 <p>We build practical ERPs, mobile apps and business management tools for teams in Kenya and abroad, connected to M-Pesa and SMS.</p>
 <div class="row"><a class="btn" href="#contact">Request a quote</a><a class="btn alt" href="#services">See our services</a></div>
-<div class="sec"><h2>Forget the paperwork.We're here now.</h2>
-<p>Too many offices are still run on paper files, slow manual calculations and messy spreadsheets. We replace them with software your team can use from day one. In other words, you got a whole software company as your IT Department!</p>
+<figure class="sec" style="margin-top:72px"><img class="photo" src="images/city-team.jpg" alt="Three colleagues in conversation beside a tall window with a city skyline behind them, in black and white" style="object-position:70% 60%" width="1600" height="1067" fetchpriority="high"></figure>
+<div class="sec"><h2>Leave the paperwork behind</h2>
+<p>Too many offices are still run on paper files, slow manual calculations and messy spreadsheets. We replace them with software your team can use from day one.</p>
 <div class="grid">
-<div class="card"><h3>Faster work</h3><p>Invoices, stock counts and payroll that take seconds instead of days.</p></div>
-<div class="card"><h3>One pool of truth</h3><p>Every department works from the same live records, so figures are always on the same page.</p></div>
+<div class="card"><h3>Faster work</h3><p>Invoices, stock counts and payroll that take minutes instead of days.</p></div>
+<div class="card"><h3>One source of truth</h3><p>Every department works from the same live records, so figures always agree.</p></div>
 <div class="card"><h3>Made for Kenya</h3><p>M-Pesa payments and SMS alerts built in, not bolted on.</p></div>
 </div></div>
+<div class="sec"><h2>Built around your industry</h2>
+<p>From retail shops and restaurants to construction firms and accounting practices, we shape the software to how your trade really works.</p>
+<a class="btn alt" href="#industries">See the industries we serve</a></div>
 <div class="cta"><h2>Have an idea or a process that needs fixing?</h2><p>Tell us what you need. We will reply with a clear plan and quote.</p><a class="btn" href="#contact">Request a quote</a></div>
 </div></section>
 
 <section class="view" id="about"><div class="wrap">
 <h1>Transforming ideas into reality</h1>
 <div class="split" style="margin-top:40px"><div>
-<p>The Solian Wolves Software Company Limited is a Kenyan software company that builds practical ERPs, mobile apps and business management tools for both local and international organizations and businesses.</p>
+<p>The Solian Wolves Software Company Limited is a Kenyan software company that builds practical ERPs, mobile apps and business management tools.</p>
 <p>Our goal is simple: transforming ideas into reality. Too many businesses and offices in Kenya and abroad are still stuck with bulky paperwork, slow manual calculations and messy spreadsheets.</p>
 <p>We build fast, reliable software, connected directly to local tools like M-Pesa for Kenyan businesses and SMS, so teams can get their work done faster and without the usual headaches.</p></div>
 <div class="card"><h3>Find us</h3><p>Getembe Annex, First floor<br>Mwembe-Kisii, Kenya</p><br><p><a href="tel:+254714729996">+254 714 729 996</a><br><a href="mailto:hello@solianwolves.com">hello@solianwolves.com</a></p></div></div>
+<figure class="sec" style="margin-top:72px"><img class="photo" src="images/developers.jpg" alt="Code on a large monitor at a developer's desk lit by an orange glow" style="object-position:50% 45%" loading="lazy" width="1105" height="730"></figure>
 </div></section>
 
 <section class="view" id="services"><div class="wrap">
 <h1>Software that fits how you work</h1>
 <p style="margin-top:24px;color:var(--mut)">From a single mobile app to a full ERP, we design, build and support the systems your business depends on.</p>
+<figure class="sec" style="margin-top:48px"><svg class="dash" viewBox="0 0 960 400" role="img" aria-label="Illustration of an ERP dashboard with summary cards, a bar chart, a line chart and a list of recent activity">
+<rect class="c" x="0" y="0" width="960" height="400" rx="20"/><rect class="l" x=".5" y=".5" width="959" height="399" rx="20"/>
+<rect class="f" x="16" y="16" width="168" height="368" rx="14"/>
+<circle class="t" cx="44" cy="46" r="10"/><rect class="m" x="64" y="40" width="90" height="12" rx="6"/>
+<rect class="a" x="28" y="84" width="144" height="30" rx="15" opacity=".18"/><rect class="a" x="44" y="94" width="70" height="10" rx="5"/>
+<rect class="m" x="44" y="138" width="90" height="10" rx="5"/><rect class="m" x="44" y="174" width="110" height="10" rx="5"/><rect class="m" x="44" y="210" width="78" height="10" rx="5"/><rect class="m" x="44" y="246" width="100" height="10" rx="5"/><rect class="m" x="44" y="282" width="84" height="10" rx="5"/>
+<g><rect class="f" x="204" y="16" width="228" height="92" rx="14"/><rect class="m" x="224" y="36" width="80" height="10" rx="5"/><rect class="t" x="224" y="62" width="120" height="22" rx="6"/>
+<rect class="f" x="446" y="16" width="228" height="92" rx="14"/><rect class="m" x="466" y="36" width="64" height="10" rx="5"/><rect class="t" x="466" y="62" width="96" height="22" rx="6"/>
+<rect class="f" x="688" y="16" width="256" height="92" rx="14"/><rect class="m" x="708" y="36" width="90" height="10" rx="5"/><rect class="a" x="708" y="62" width="130" height="22" rx="6"/></g>
+<rect class="f" x="204" y="124" width="420" height="260" rx="14"/><rect class="m" x="224" y="144" width="110" height="10" rx="5"/>
+<rect class="a" x="236" y="270" width="32" height="96" rx="6" opacity=".35"/><rect class="a" x="284" y="236" width="32" height="130" rx="6" opacity=".35"/><rect class="a" x="332" y="256" width="32" height="110" rx="6" opacity=".35"/><rect class="a" x="380" y="206" width="32" height="160" rx="6"/><rect class="a" x="428" y="226" width="32" height="140" rx="6" opacity=".35"/><rect class="a" x="476" y="186" width="32" height="180" rx="6" opacity=".35"/><rect class="a" x="524" y="166" width="32" height="200" rx="6"/><rect class="a" x="572" y="200" width="32" height="166" rx="6" opacity=".35"/>
+<rect class="f" x="640" y="124" width="304" height="124" rx="14"/><rect class="m" x="660" y="144" width="90" height="10" rx="5"/><polyline class="ln" points="660,226 710,206 760,214 810,188 860,196 924,164"/>
+<rect class="f" x="640" y="260" width="304" height="124" rx="14"/><rect class="m" x="660" y="280" width="100" height="10" rx="5"/>
+<circle class="a" cx="672" cy="312" r="6"/><rect class="m" x="688" y="307" width="180" height="10" rx="5"/><circle class="a" cx="672" cy="338" r="6" opacity=".5"/><rect class="m" x="688" y="333" width="140" height="10" rx="5"/><circle class="a" cx="672" cy="364" r="6" opacity=".5"/><rect class="m" x="688" y="359" width="160" height="10" rx="5"/>
+</svg><figcaption>Illustration of an ERP dashboard. Your system is designed around your business.</figcaption></figure>
 <div class="grid">
 <div class="card"><h3>Custom ERP development</h3><p>One connected system for finance, stock, people and sales.</p></div>
 <div class="card"><h3>Web applications</h3><p>Fast, secure portals and dashboards that run in any browser.</p></div>
@@ -118,6 +85,24 @@ footer a{color:var(--mut);margin-right:16px}
 <div class="card"><h3>Approvals and documents</h3><p>Digital sign-off and a single home for your files.</p></div>
 <div class="card"><h3>Reports and dashboards</h3><p>Live figures for owners and managers, on any device.</p></div>
 </div></div>
+</div></section>
+
+<section class="view" id="industries"><div class="wrap">
+<h1>Software for the way your industry works</h1>
+<p style="margin:24px 0 40px;color:var(--mut)">Every business runs differently. We shape each system around your own stock, staff, customers and rules, whatever your trade.</p>
+<!--IND-START-->
+<div class="indlist">
+<div class="ind"><h3>Retail</h3><div class="tags"><a href="/industries/book-store/">Book store</a><a href="/industries/clothing-store/">Clothing store</a><a href="/industries/furniture-store/">Furniture store</a><a href="/industries/grocery-store/">Grocery store</a><a href="/industries/hardware-store/">Hardware store</a><a href="/industries/toy-store/">Toy store</a></div></div>
+<div class="ind"><h3>Food and hospitality</h3><div class="tags"><a href="/industries/bar-and-pub/">Bar and pub</a><a href="/industries/restaurant/">Restaurant</a><a href="/industries/fast-food/">Fast food</a><a href="/industries/guest-house/">Guest house</a><a href="/industries/beverage-distributor/">Beverage distributor</a><a href="/industries/hotel/">Hotel</a></div></div>
+<div class="ind"><h3>Real estate</h3><div class="tags"><a href="/industries/real-estate-agency/">Real estate agency</a><a href="/industries/architecture-firm/">Architecture firm</a><a href="/industries/construction/">Construction</a><a href="/industries/property-management/">Property management</a><a href="/industries/gardening/">Gardening</a><a href="/industries/property-owner-association/">Property owner association</a></div></div>
+<div class="ind"><h3>Consulting</h3><div class="tags"><a href="/industries/accounting-firm/">Accounting firm</a><a href="/industries/marketing-agency/">Marketing agency</a><a href="/industries/law-firm/">Law firm</a><a href="/industries/talent-acquisition/">Talent acquisition</a><a href="/industries/audit-and-certification/">Audit and certification</a></div></div>
+<div class="ind"><h3>Manufacturing</h3><div class="tags"><a href="/industries/textile-manufacturing/">Textile manufacturing</a><a href="/industries/metal-fabrication/">Metal fabrication</a><a href="/industries/furniture-manufacturing/">Furniture manufacturing</a><a href="/industries/food-production/">Food production</a><a href="/industries/brewery/">Brewery</a><a href="/industries/corporate-gifts/">Corporate gifts</a></div></div>
+<div class="ind"><h3>Health and fitness</h3><div class="tags"><a href="/industries/sports-facilities/">Sports facilities</a><a href="/industries/eyewear-store/">Eyewear store</a><a href="/industries/fitness-center/">Fitness center</a><a href="/industries/personal-trainer/">Personal trainer</a><a href="/industries/pharmacy/">Pharmacy</a><a href="/industries/hair-salon/">Hair salon</a></div></div>
+<div class="ind"><h3>Trades</h3><div class="tags"><a href="/industries/handyman/">Handyman</a><a href="/industries/it-hardware-and-support/">IT hardware and support</a><a href="/industries/solar-energy-systems/">Solar energy systems</a><a href="/industries/electronics-store/">Electronics store</a><a href="/industries/cleaning-services/">Cleaning services</a><a href="/industries/hvac-services/">HVAC services</a></div></div>
+<div class="ind"><h3>Others</h3><div class="tags"><a href="/industries/nonprofit-organization/">Nonprofit organization</a><a href="/industries/environmental-agency/">Environmental agency</a><a href="/industries/billboard-rental/">Billboard rental</a><a href="/industries/photography/">Photography</a><a href="/industries/bike-shop/">Bike shop</a><a href="/industries/software-reseller/">Software reseller</a></div></div>
+</div>
+<!--IND-END-->
+<div class="cta"><h2>Don’t see your industry?</h2><p>We build custom software, so the list above is a starting point. Tell us how your business works.</p><a class="btn" href="#contact">Request a quote</a></div>
 </div></section>
 
 <section class="view" id="team"><div class="wrap">
@@ -164,9 +149,10 @@ footer a{color:var(--mut);margin-right:16px}
 <footer><div class="wrap">
 <span>© <span id="yr"></span> The Solian Wolves Software Company Limited</span>
 <span><a href="https://www.youtube.com/channel/UClyT5TV0p11sMI9sBcDLADA" rel="noopener">YouTube</a><a href="https://www.threads.com/@thesolianwolves" rel="noopener">Threads</a><a href="https://www.instagram.com/thesolianwolves/" rel="noopener">Instagram</a></span>
+<span class="note" style="width:100%">Photos by Fotis Fotopoulos and Charles Forerunner on Unsplash.</span>
 </div></footer>
 <script>
-const L="data:image/png;base64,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";
+const L="/images/logo.png";
 document.querySelectorAll("[data-logo]").forEach(i=>i.src=L);
 document.getElementById("yr").textContent=new Date().getFullYear();
 const views=[...document.querySelectorAll(".view")],links=[...document.querySelectorAll("nav a")];
