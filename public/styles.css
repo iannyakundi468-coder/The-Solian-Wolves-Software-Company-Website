@@ -61,3 +61,4 @@ footer a{color:var(--mut);margin-right:16px}
 .cta{background:var(--card);border-radius:24px;padding:48px 32px;margin-top:96px}
 @media(max-width:720px){header .wrap{height:auto;padding:10px 24px;flex-wrap:wrap}.hero-mark .logo{display:none}}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:in .35s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
+@media(prefers-reduced-motion:no-preference){.hero-mark .logo{animation:spin 30s linear infinite;transform-origin:50% 50%}@keyframes spin{to{transform:rotate(360deg)}}}
