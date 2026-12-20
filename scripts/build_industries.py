@@ -1,6 +1,6 @@
 """Regenerates the industry pages, the tag list on the Industries view, sitemap.xml and robots.txt.
 Edit GROUPS below, then run:  python3 scripts/build_industries.py   (from the project root)"""
-import re, pathlib, html
+import re, pathlib, html, json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 DOMAIN = "https://solianwolves.com"
@@ -73,8 +73,8 @@ GROUPS = [
 ]
 slug = lambda n: re.sub(r"[^a-z0-9]+","-",n.lower()).strip("-")
 e = html.escape
-NAV = ''.join(f'<a href="/#{i}"{" class=on" if i=="industries" else ""}>{l}</a>' for i,l in
-      [("home","Home"),("about","About"),("services","Services"),("industries","Industries"),("team","Team"),("blog","Blog"),("contact","Contact")])
+NAV = ''.join(f'<a href="{h}"{" class=on" if h=="/industries/" else ""}>{l}</a>' for h,l in
+      [("/","Home"),("/about/","About"),("/services/","Services"),("/industries/","Industries"),("/team/","Team"),("/blog/","Blog"),("/contact/","Contact")])
 
 
 # Banner artwork per group: simple line illustrations drawn to match the site (colours follow the page theme).
@@ -111,6 +111,8 @@ def banner(group, name, sl):
 def page(group, intro, mods, name, needs):
     sl = slug(name); others = [n for n,_ in next(g for g in GROUPS if g[0]==group)[3] if n!=name]
     desc = f"Custom {name.lower()} software from The Solian Wolves: {needs[0][0].lower()+needs[0][1:]}, {needs[1][0].lower()+needs[1][1:]} and more. Request a quote."
+    url = f"{DOMAIN}/industries/{sl}/"
+    ld = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Industries","item":DOMAIN+"/industries/"},{"@type":"ListItem","position":3,"name":name,"item":url}]}, ensure_ascii=False)
     credit = f'<span class="note" style="width:100%">Photo by {PHOTOS[sl][1]} on Unsplash.</span>\n' if sl in PHOTOS else ''
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -119,7 +121,16 @@ def page(group, intro, mods, name, needs):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(name)} software | The Solian Wolves</title>
 <meta name="description" content="{e(desc)}">
-<link rel="icon" href="/images/logo.png">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Solian Wolves">
+<meta property="og:title" content="{e(name)} software | The Solian Wolves">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMAIN}/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
+<link rel="icon" href="/images/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -132,7 +143,7 @@ def page(group, intro, mods, name, needs):
 <nav aria-label="Main">{NAV}</nav>
 </div></header>
 <main><section class="view on"><div class="wrap">
-<p class="note"><a href="/#industries">All industries</a> &rsaquo; {e(group)}</p>
+<p class="note"><a href="/industries/">All industries</a> &rsaquo; {e(group)}</p>
 <h1 style="margin-top:16px">{e(name)} software</h1>
 <p style="margin:24px 0 0;color:var(--mut);font-size:1.15rem">{intro}</p>
 {banner(group, name, sl)}
@@ -140,10 +151,10 @@ def page(group, intro, mods, name, needs):
 <div class="grid">{''.join(f'<div class="card"><h3>{e(n)}</h3></div>' for n in needs)}</div></div>
 <div class="sec" style="margin-top:56px"><h2>ERP modules that fit</h2>
 <div class="tags">{''.join(f'<span>{m}</span>' for m in mods)}</div>
-<p style="margin-top:16px"><a href="/#services">See all services and modules</a></p></div>
+<p style="margin-top:16px"><a href="/services/">See all services and modules</a></p></div>
 <div class="sec" style="margin-top:56px"><h2>Other {e(group.lower())} businesses</h2>
 <div class="tags">{''.join(f'<a href="/industries/{slug(o)}/">{e(o)}</a>' for o in others)}</div></div>
-<div class="cta"><h2>Let’s build it around your {e(name.lower())}</h2><p>Tell us how you work today and what slows you down. We will reply with a clear plan and quote.</p><a class="btn" href="/#contact">Request a quote</a></div>
+<div class="cta"><h2>Let’s build it around your {e(name.lower())}</h2><p>Tell us how you work today and what slows you down. We will reply with a clear plan and quote.</p><a class="btn" href="/contact/">Request a quote</a></div>
 </div></section></main>
 <footer><div class="wrap">
 <span>© <span id="yr"></span> The Solian Wolves Software Company Limited</span>
@@ -154,7 +165,7 @@ def page(group, intro, mods, name, needs):
 </html>
 '''
 
-urls=[DOMAIN+"/"]
+urls=[DOMAIN+"/"]+[f"{DOMAIN}/{p}/" for p in ("about","services","industries","team","contact")]
 for group,intro,mods,items in GROUPS:
     for name,needs in items:
         d=PUB/"industries"/slug(name); d.mkdir(parents=True,exist_ok=True)
@@ -162,7 +173,7 @@ for group,intro,mods,items in GROUPS:
         urls.append(f"{DOMAIN}/industries/{slug(name)}/")
 
 rows=''.join(f'<div class="ind"><h3>{e(g)}</h3><div class="tags">'+''.join(f'<a href="/industries/{slug(n)}/">{e(n)}</a>' for n,_ in items)+'</div></div>\n' for g,_,_,items in GROUPS)
-idx=PUB/"index.html"; s=idx.read_text(encoding="utf-8")
+idx=PUB/"industries"/"index.html"; s=idx.read_text(encoding="utf-8")
 s=re.sub(r"<!--IND-START-->.*?<!--IND-END-->",lambda m:"<!--IND-START-->\n<div class=\"indlist\">\n"+rows+"</div>\n<!--IND-END-->",s,flags=re.S)
 idx.write_text(s,encoding="utf-8")
 (PUB/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"<url><loc>{u}</loc></url>\n" for u in urls)+"</urlset>\n")

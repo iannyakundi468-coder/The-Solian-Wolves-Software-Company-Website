@@ -1,0 +1,6 @@
+# Keep the free *.pages.dev preview address out of Google so it never competes with solianwolves.com
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/images/*
+  Cache-Control: public, max-age=86400

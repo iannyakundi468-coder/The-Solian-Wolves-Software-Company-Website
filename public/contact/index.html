@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact and Quote Request | The Solian Wolves</title>
+<meta name="description" content="Request a quote or contact The Solian Wolves in Mwembe-Kisii, Kenya. Call +254 714 729 996 or email hello@solianwolves.com.">
+<link rel="canonical" href="https://solianwolves.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Solian Wolves">
+<meta property="og:title" content="Contact and Quote Request | The Solian Wolves">
+<meta property="og:description" content="Request a quote or contact The Solian Wolves in Mwembe-Kisii, Kenya. Call +254 714 729 996 or email hello@solianwolves.com.">
+<meta property="og:url" content="https://solianwolves.com/contact/">
+<meta property="og:image" content="https://solianwolves.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/logo-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img class="logo" src="/images/logo.png" alt="" width="36" height="36">The Solian Wolves</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/team/">Team</a><a href="/blog/">Blog</a><a href="/contact/" class=on>Contact</a></nav>
+</div></header>
+<main>
+<section class="view on"><div class="wrap">
+<h1>Tell us what you need</h1>
+<div class="split" style="margin-top:40px">
+<form id="qf" aria-label="Quote request">
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="w">Leave this empty</label><input id="w" tabindex="-1" autocomplete="off"></div>
+<div class="f">
+<div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+<div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div>
+<div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div>
+<div><label for="c">Company</label><input id="c" autocomplete="organization"></div>
+<div><label for="t">Project type</label><select id="t"><option>ERP system</option><option>Web application</option><option>Mobile app</option><option>M-Pesa or SMS integration</option><option>Something else</option></select></div>
+<div><label for="b">Budget range</label><select id="b"><option>Not sure yet</option><option>Under KES 200,000</option><option>KES 200,000 to 500,000</option><option>KES 500,000 to 1,000,000</option><option>Over KES 1,000,000</option></select></div>
+<div class="full"><label for="d">What should the software do?</label><textarea id="d" rows="5" required></textarea></div>
+</div>
+<p style="margin-top:20px"><button class="btn" type="submit">Send quote request</button></p>
+<p class="note">We use these details only to reply to your request.</p>
+<p id="msg" role="status"></p>
+</form>
+<div class="card"><h3>Prefer to talk?</h3><p>Call <a href="tel:+254714729996">+254 714 729 996</a> or write to <a href="mailto:hello@solianwolves.com">hello@solianwolves.com</a>.</p><br><p>Getembe Annex, First floor<br>Mwembe-Kisii, Kenya</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<span>© <span id="yr"></span> The Solian Wolves Software Company Limited</span>
+<span><a href="https://www.youtube.com/channel/UClyT5TV0p11sMI9sBcDLADA" rel="noopener">YouTube</a><a href="https://www.threads.com/@thesolianwolves" rel="noopener">Threads</a><a href="https://www.instagram.com/thesolianwolves/" rel="noopener">Instagram</a></span>
+</div></footer>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("qf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(),m=document.getElementById("msg"),btn=e.target.querySelector("button");
+  btn.disabled=true;m.textContent="Sending…";
+  try{
+    const r=await fetch("/api/quote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:v("n"),email:v("e"),phone:v("p"),company:v("c"),type:v("t"),budget:v("b"),details:v("d"),website:v("w")})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){e.target.reset();m.textContent="Thank you. We have your request and will be in touch soon."}
+    else m.textContent=j.error||"Something went wrong. Please email hello@solianwolves.com."
+  }catch{m.textContent="Could not send. Please email hello@solianwolves.com."}
+  btn.disabled=false;
+});
+</script>
+</body>
+</html>
