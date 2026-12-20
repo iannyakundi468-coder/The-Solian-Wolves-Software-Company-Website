@@ -62,3 +62,7 @@ footer a{color:var(--mut);margin-right:16px}
 @media(max-width:720px){header .wrap{height:auto;padding:10px 24px;flex-wrap:wrap}.hero-mark .logo{display:none}}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:in .35s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
 @media(prefers-reduced-motion:no-preference){.hero-mark .logo{animation:spin 30s linear infinite;transform-origin:50% 50%}@keyframes spin{to{transform:rotate(360deg)}}}
+.dash .g{stroke:var(--fg);fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.dash .ga{stroke:var(--acc);fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.dash .gf{fill:var(--acc);opacity:.14}
+.banner{height:auto;max-height:340px;object-fit:cover}

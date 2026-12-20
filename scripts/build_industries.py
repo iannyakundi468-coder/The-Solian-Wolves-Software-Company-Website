@@ -76,11 +76,44 @@ e = html.escape
 NAV = ''.join(f'<a href="/#{i}"{" class=on" if i=="industries" else ""}>{l}</a>' for i,l in
       [("home","Home"),("about","About"),("services","Services"),("industries","Industries"),("team","Team"),("blog","Blog"),("contact","Contact")])
 
+
+# Banner artwork per group: simple line illustrations drawn to match the site (colours follow the page theme).
+# To use a real photo for an industry instead, save it as public/images/industries/<page-slug>.jpg and rerun this script.
+GLYPHS = {
+"Retail": '<path class="g" d="M385 112 L405 72 H555 L575 112 Z"/><path class="ga" d="M385 112 q18 20 36 0 q18 20 36 0 q18 20 36 0 q18 20 36 0 q18 20 36 0"/><rect class="g" x="395" y="132" width="170" height="92" rx="4"/><rect class="g" x="450" y="160" width="60" height="64"/><rect class="g" x="410" y="150" width="28" height="28"/><rect class="g" x="522" y="150" width="28" height="28"/>',
+"Food and hospitality": '<circle class="g" cx="480" cy="150" r="72"/><circle class="ga" cx="480" cy="150" r="44"/><path class="g" d="M378 82 V222 M366 82 V120 q0 14 12 14 q12 0 12 -14 V82"/><path class="g" d="M584 82 q28 20 0 76 V222"/>',
+"Real estate": '<path class="g" d="M385 165 L480 85 L575 165"/><rect class="g" x="410" y="165" width="140" height="62"/><rect class="ga" x="462" y="188" width="36" height="39"/><path class="g" d="M530 112 V84 H552 V130"/><rect class="g" x="425" y="180" width="22" height="22"/><rect class="g" x="513" y="180" width="22" height="22" opacity="0"/>',
+"Consulting": '<rect class="g" x="385" y="112" width="190" height="112" rx="12"/><path class="g" d="M440 112 V96 a12 12 0 0 1 12 -12 H508 a12 12 0 0 1 12 12 V112"/><path class="ga" d="M385 166 H575"/><rect class="ga" x="468" y="156" width="24" height="22" rx="4"/>',
+"Manufacturing": '<circle class="g" cx="480" cy="150" r="48"/><circle class="ga" cx="480" cy="150" r="18"/><g class="g"><path d="M480 82 V102"/><path d="M480 198 V218"/><path d="M412 150 H432"/><path d="M528 150 H548"/><path d="M432 102 L446 116"/><path d="M514 184 L528 198"/><path d="M528 102 L514 116"/><path d="M446 184 L432 198"/></g>',
+"Health and fitness": '<path class="g" d="M480 226 C392 168 388 102 436 98 C458 96 476 110 480 126 C484 110 502 96 524 98 C572 102 568 168 480 226 Z"/><path class="ga" d="M340 160 H436 l16 -32 26 70 20 -42 14 4 H620"/>',
+"Trades": '<g transform="rotate(40 480 150)"><rect class="g" x="470" y="104" width="20" height="124" rx="10"/><circle class="g" cx="480" cy="90" r="26"/><path class="g" d="M470 70 V86 H490 V70"/></g><g transform="rotate(-40 480 150)"><rect class="ga" x="472" y="86" width="16" height="142" rx="6"/><rect class="g" x="464" y="188" width="32" height="40" rx="8"/></g>',
+"Others": '<rect class="g" x="400" y="80" width="70" height="70" rx="14"/><rect class="ga" x="490" y="80" width="70" height="70" rx="14"/><rect class="g" x="400" y="170" width="70" height="70" rx="14"/><rect class="g" x="490" y="170" width="70" height="70" rx="14"/>',
+}
+
+# Photo details for pages that use a real photo: page slug -> (alt text, photographer)
+PHOTOS = {
+"toy-store": ("A shop window crowded with vintage tin toys, robots and wooden dolls", "George Filippopoulos"),
+"hardware-store": ("Tall wooden shelves of boxed screws and bolts with bamboo ladders leaning against them", "Artem Korolev"),
+"grocery-store": ("Rows of fresh vegetables stacked in crates on supermarket shelves", "NRD"),
+"furniture-store": ("A furniture showroom with sofas and armchairs laid out on the floor", "Remuel"),
+"book-store": ("Shelves of colourful books displayed face-out in a bright independent bookshop", "Madeline Liu"),
+"clothing-store": ("A clothing boutique with a lit mirror, shoes and racks of clothes", "Tasha Kostyuk"),
+}
+
+def banner(group, name, sl):
+    photo = PUB / "images" / "industries" / f"{sl}.jpg"
+    if photo.exists():
+        alt = PHOTOS.get(sl, (name,))[0]
+        return f'<figure class="sec" style="margin-top:40px"><img class="photo" src="/images/industries/{sl}.jpg" alt="{e(alt)}" width="1600" height="667"></figure>'
+    return (f'<figure class="sec" style="margin-top:40px"><svg class="dash banner" viewBox="0 0 960 300" role="img" aria-label="Illustration for {e(name.lower())} software">'
+            f'<rect class="c" width="960" height="300" rx="20"/><circle class="gf" cx="480" cy="150" r="128"/>{GLYPHS[group]}</svg></figure>')
+
 def page(group, intro, mods, name, needs):
     sl = slug(name); others = [n for n,_ in next(g for g in GROUPS if g[0]==group)[3] if n!=name]
     desc = f"Custom {name.lower()} software from The Solian Wolves: {needs[0][0].lower()+needs[0][1:]}, {needs[1][0].lower()+needs[1][1:]} and more. Request a quote."
+    credit = f'<span class="note" style="width:100%">Photo by {PHOTOS[sl][1]} on Unsplash.</span>\n' if sl in PHOTOS else ''
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -91,6 +124,7 @@ def page(group, intro, mods, name, needs):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<style>:root{{--fg:#000;--mut:#222}}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -101,6 +135,7 @@ def page(group, intro, mods, name, needs):
 <p class="note"><a href="/#industries">All industries</a> &rsaquo; {e(group)}</p>
 <h1 style="margin-top:16px">{e(name)} software</h1>
 <p style="margin:24px 0 0;color:var(--mut);font-size:1.15rem">{intro}</p>
+{banner(group, name, sl)}
 <div class="sec" style="margin-top:56px"><h2>What we can build for you</h2>
 <div class="grid">{''.join(f'<div class="card"><h3>{e(n)}</h3></div>' for n in needs)}</div></div>
 <div class="sec" style="margin-top:56px"><h2>ERP modules that fit</h2>
@@ -113,7 +148,7 @@ def page(group, intro, mods, name, needs):
 <footer><div class="wrap">
 <span>© <span id="yr"></span> The Solian Wolves Software Company Limited</span>
 <span><a href="https://www.youtube.com/channel/UClyT5TV0p11sMI9sBcDLADA" rel="noopener">YouTube</a><a href="https://www.threads.com/@thesolianwolves" rel="noopener">Threads</a><a href="https://www.instagram.com/thesolianwolves/" rel="noopener">Instagram</a></span>
-</div></footer>
+{credit}</div></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
 </html>
