@@ -20,3 +20,10 @@ Pushing to the `main` branch publishes the site automatically. No build step is 
 ## Test the form after a deploy
 `curl -X POST https://solian-wolves-site.pages.dev/api/quote -H "content-type: application/json" -d '{"name":"Test","email":"test@example.com","details":"Testing the quote form"}'`
 Expect `{"ok":true}`, a new row in D1 and an email at hello@solianwolves.com.
+
+## Blog writing area
+- Team members write at `/admin/`: they enter their @solianwolves.com email, receive a 6-digit code (sent through Resend) and sign in. Anyone with a company mailbox can write and publish. There is no approval step.
+- Each teammate's company address must be able to receive email. Create an Email Routing rule for each person in Cloudflare (Email > Email Routing), for example `hillary@solianwolves.com` forwarding to their own inbox.
+- Posts, sign-in codes, sessions and pictures live in the D1 database (`posts`, `login_codes`, `login_log`, `sessions`, `images`; see `schema.sql`).
+- Public pages `/blog/` and `/blog/<post>/` are built on request by `functions/blog/`. Published posts appear in `/sitemap.xml` automatically (`functions/sitemap.xml.js`).
+- Uses the same `RESEND_API_KEY`, `MAIL_FROM` and the `DB` binding as the quote form. Nothing new to configure.

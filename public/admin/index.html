@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog writing area | The Solian Wolves</title>
+<link rel="icon" href="/images/logo-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+.item h3{margin:0 0 4px}
+.badge{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);margin-right:8px}
+.badge.pub{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:8px 16px;font-size:.9rem}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}
+.tb button{font:500 .9rem Inter,sans-serif;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tb button:hover{border-color:var(--acc)}
+#body{max-width:none;min-height:380px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--bg);outline:none}
+#body:focus{border-color:var(--acc)}
+.field{margin-bottom:20px}
+.cover-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cover-box img{width:160px;height:90px;object-fit:cover;border-radius:10px}
+#msg,#lmsg{min-height:1.4em;color:var(--acc)}
+.err{color:#b3261e!important}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img class="logo" src="/images/logo.png" alt="" width="36" height="36">The Solian Wolves</a>
+<span class="top"><span id="who" class="note"></span><button id="out" class="btn alt sm" hidden>Sign out</button></span>
+</div></header>
+<main><div class="wrap" style="padding:48px 24px 96px;max-width:860px">
+
+<section id="login" hidden>
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Blog writing area</h1>
+<p style="margin:20px 0 28px;color:var(--mut)">Sign in with your company email address. We will send you a 6-digit code, so there is no password to remember.</p>
+<form id="f1" style="max-width:420px">
+<label for="em">Your @solianwolves.com email</label><input id="em" type="email" autocomplete="email" placeholder="name@solianwolves.com" required>
+<p style="margin-top:16px"><button class="btn" type="submit">Email me a code</button></p>
+</form>
+<form id="f2" style="max-width:420px" hidden>
+<label for="cd">Enter the 6-digit code we emailed you</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required>
+<p style="margin-top:16px"><button class="btn" type="submit">Sign in</button> <button class="btn alt" type="button" id="back">Use a different email</button></p>
+</form>
+<p id="lmsg" role="status"></p>
+</section>
+
+<section id="list" hidden>
+<div class="row"><h1 style="font-size:clamp(2rem,5vw,3rem)">Blog posts</h1><button id="new" class="btn">New post</button></div>
+<div id="rows" style="margin-top:32px"></div>
+</section>
+
+<section id="edit" hidden>
+<p><a href="#" id="toList">&larr; All posts</a></p>
+<h1 id="etitle" style="font-size:clamp(1.8rem,4vw,2.4rem);margin:12px 0 28px">New post</h1>
+<div class="field"><label for="t">Title</label><input id="t" maxlength="150"></div>
+<div class="field"><label for="s">Short summary (shown in Google and on the blog list)</label><textarea id="s" rows="2" maxlength="300"></textarea></div>
+<div class="field"><label for="a">Author name shown on the post</label><input id="a" maxlength="80"></div>
+<div class="field"><label>Cover picture (optional)</label>
+<div class="cover-box"><img id="cimg" alt="" hidden><button type="button" class="btn alt sm" id="cbtn">Choose picture</button><button type="button" class="btn alt sm" id="crem" hidden>Remove</button></div></div>
+<div class="field"><label>Article</label>
+<div class="tb">
+<button type="button" data-c="formatBlock:h2">Heading</button><button type="button" data-c="formatBlock:h3">Subheading</button><button type="button" data-c="formatBlock:p">Normal text</button>
+<button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button>
+<button type="button" data-c="insertUnorderedList">&bull; List</button><button type="button" data-c="insertOrderedList">1. List</button>
+<button type="button" data-c="formatBlock:blockquote">Quote</button><button type="button" id="lk">Link</button><button type="button" id="im">Picture</button><button type="button" data-c="removeFormat">Clear formatting</button>
+</div>
+<div id="body" class="prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article text"></div></div>
+<p class="note" id="stat"></p>
+<div class="row" style="margin-top:20px;justify-content:flex-start">
+<button class="btn alt" id="save">Save draft</button><button class="btn" id="pub">Publish</button><button class="btn alt" id="unpub" hidden>Unpublish</button><a id="view" class="btn alt" target="_blank" rel="noopener" hidden>View post</a><button class="btn alt" id="del" hidden>Delete</button>
+</div>
+<p id="msg" role="status"></p>
+</section>
+
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+let me=null,cur=null,cover="",dirty=false,pick=null,saved=null;
+async function api(url,opt={}){
+  const r=await fetch(url,{credentials:"same-origin",...opt,headers:{"x-requested-with":"sw-admin",...(opt.headers||{})}});
+  let j={};try{j=await r.json()}catch{}
+  if(r.status===401&&!url.includes("/auth/")){show("login");throw new Error(j.error||"Please sign in.")}
+  if(!r.ok)throw new Error(j.error||"Something went wrong. Please try again.");return j;
+}
+const post=(u,b,m="POST")=>api(u,{method:m,headers:{"content-type":"application/json"},body:JSON.stringify(b)});
+function show(id){for(const s of["login","list","edit"])$("#"+s).hidden=s!==id;$("#out").hidden=id==="login";$("#who").textContent=id==="login"?"":(me||"");window.scrollTo(0,0)}
+function say(el,t,bad){el.textContent=t;el.classList.toggle("err",!!bad)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const when=s=>{const d=new Date(String(s).replace(" ","T")+"Z");return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+
+// ---- sign in ----
+$("#f1").addEventListener("submit",async e=>{e.preventDefault();say($("#lmsg"),"Sending…");
+  try{await post("/api/auth/request",{email:$("#em").value});$("#f1").hidden=true;$("#f2").hidden=false;$("#cd").focus();say($("#lmsg"),"We emailed a code to "+$("#em").value.trim()+". It can take a minute to arrive. Check your spam folder too.")}
+  catch(err){say($("#lmsg"),err.message,true)}});
+$("#f2").addEventListener("submit",async e=>{e.preventDefault();say($("#lmsg"),"Checking…");
+  try{const j=await post("/api/auth/verify",{email:$("#em").value,code:$("#cd").value});me=j.email;say($("#lmsg"),"");await loadList()}
+  catch(err){say($("#lmsg"),err.message,true)}});
+$("#back").onclick=()=>{$("#f2").hidden=true;$("#f1").hidden=false;say($("#lmsg"),"")};
+$("#out").onclick=async()=>{try{await post("/api/auth/logout",{})}catch{};me=null;$("#f1").hidden=false;$("#f2").hidden=true;show("login")};
+
+// ---- list ----
+async function loadList(){
+  const j=await api("/api/admin/posts");show("list");
+  $("#rows").innerHTML=j.posts.length?j.posts.map(p=>`<div class="item"><div><h3>${esc(p.title)}</h3><span class="badge ${p.status==="published"?"pub":""}">${p.status==="published"?"Published":"Draft"}</span><span class="note">${esc(p.author_name)} · updated ${when(p.updated_at)}</span></div><div><button class="btn alt sm" data-id="${p.id}">Edit</button> ${p.status==="published"?`<a class="btn alt sm" href="/blog/${p.slug}/" target="_blank" rel="noopener">View</a>`:""}</div></div>`).join(""):`<p class="note">No posts yet. Click <b>New post</b> to write the first one.</p>`;
+  $("#rows").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>openPost(b.dataset.id));
+}
+$("#new").onclick=()=>edit(null);
+$("#toList").onclick=async e=>{e.preventDefault();if(dirty&&!confirm("You have unsaved changes. Leave without saving?"))return;dirty=false;await loadList()};
+async function openPost(id){try{const j=await api("/api/admin/posts/"+id);edit(j.post)}catch(e){alert(e.message)}}
+
+// ---- editor ----
+function edit(p){
+  cur=p;cover=p?p.cover_url:"";dirty=false;
+  $("#etitle").textContent=p?"Edit post":"New post";
+  $("#t").value=p?p.title:"";$("#s").value=p?p.summary:"";$("#a").value=p?p.author_name:(me.split("@")[0].split(/[._-]/)[0].replace(/^./,c=>c.toUpperCase()));
+  $("#body").innerHTML=p?p.body_html:"<p><br></p>";
+  const pubd=p&&p.status==="published";
+  $("#pub").textContent=pubd?"Update published post":"Publish";$("#save").hidden=!!pubd;$("#unpub").hidden=!pubd;
+  $("#view").hidden=!pubd;if(pubd)$("#view").href="/blog/"+p.slug+"/";
+  $("#del").hidden=!(p&&p.author_email===me);
+  coverUI();say($("#msg"),"");stat();show("edit");
+}
+function coverUI(){$("#cimg").hidden=!cover;if(cover)$("#cimg").src=cover;$("#crem").hidden=!cover;$("#cbtn").textContent=cover?"Change picture":"Choose picture"}
+function stat(){const w=($("#body").innerText.trim().match(/\S+/g)||[]).length;$("#stat").textContent=w+" words"}
+document.addEventListener("input",e=>{if(e.target.closest("#edit")){dirty=true;stat()}});
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+document.querySelectorAll(".tb [data-c]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const [c,v]=b.dataset.c.split(":");document.execCommand(c,false,v||null);$("#body").focus();dirty=true}});
+$("#lk").onmousedown=$("#im").onmousedown=e=>e.preventDefault();
+$("#lk").onclick=()=>{const u=prompt("Paste the web address (starting with https://)");if(u){document.execCommand("createLink",false,u);dirty=true}};
+$("#body").addEventListener("paste",e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t)});
+
+// pictures: shrink in the browser, then upload
+async function shrink(file){
+  const bmp=await createImageBitmap(file),max=1600,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  let q=.82,b;do{b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));q-=.12}while(b.size>1100000&&q>.3);return b;
+}
+async function upload(file){const b=await shrink(file);const j=await api("/api/admin/upload",{method:"POST",headers:{"content-type":"image/jpeg"},body:b});return j.url}
+$("#file").onchange=async()=>{const f=$("#file").files[0];$("#file").value="";if(!f||!pick)return;const mode=pick;pick=null;
+  say($("#msg"),"Uploading picture…");
+  try{const url=await upload(f);say($("#msg"),"");
+    if(mode==="cover"){cover=url;coverUI()}
+    else{const alt=prompt("Describe the picture in a few words (for people using screen readers)")||"";restore();document.execCommand("insertHTML",false,`<img src="${url}" alt="${esc(alt)}"><p><br></p>`)}
+    dirty=true}catch(e){say($("#msg"),e.message,true)}};
+$("#cbtn").onclick=()=>{pick="cover";$("#file").click()};
+$("#im").onclick=()=>{const sel=getSelection();saved=sel.rangeCount&&$("#body").contains(sel.anchorNode)?sel.getRangeAt(0).cloneRange():null;pick="body";$("#file").click()};
+function restore(){const b=$("#body");b.focus();const sel=getSelection();sel.removeAllRanges();if(saved&&b.contains(saved.startContainer))sel.addRange(saved);else{const r=document.createRange();r.selectNodeContents(b);r.collapse(false);sel.addRange(r)}}
+$("#crem").onclick=()=>{cover="";coverUI();dirty=true};
+
+async function save(status){
+  const body={title:$("#t").value,summary:$("#s").value,author_name:$("#a").value,cover_url:cover,body_html:$("#body").innerHTML,status};
+  say($("#msg"),status==="published"?"Publishing…":"Saving…");
+  try{const j=cur?await post("/api/admin/posts/"+cur.id,body,"PUT"):await post("/api/admin/posts",body);
+    dirty=false;const full=await api("/api/admin/posts/"+j.id);edit(full.post);
+    say($("#msg"),status==="published"?"Published. Your post is live on the blog.":"Draft saved.")}
+  catch(e){say($("#msg"),e.message,true)}
+}
+$("#save").onclick=()=>save("draft");$("#pub").onclick=()=>save("published");
+$("#unpub").onclick=()=>{if(confirm("Take this post off the blog? It will go back to a draft."))save("draft")};
+$("#del").onclick=async()=>{if(!confirm("Delete this post for good? This cannot be undone."))return;
+  try{await api("/api/admin/posts/"+cur.id,{method:"DELETE"});dirty=false;await loadList()}catch(e){say($("#msg"),e.message,true)}};
+
+(async()=>{try{const j=await api("/api/auth/me");me=j.email;await loadList()}catch{show("login")}})();
+</script>
+</body>
+</html>

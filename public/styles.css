@@ -66,3 +66,23 @@ footer a{color:var(--mut);margin-right:16px}
 .dash .ga{stroke:var(--acc);fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .dash .gf{fill:var(--acc);opacity:.14}
 .banner{height:auto;max-height:340px;object-fit:cover}
+.narrow{max-width:760px}
+.posts{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.post-card{display:block;color:inherit;text-decoration:none;background:var(--card);border-radius:16px;overflow:hidden;transition:transform .2s}
+.post-card:hover{transform:translateY(-2px)}
+.post-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.post-card>div{padding:20px 24px 24px}
+.post-card p{color:var(--mut);margin:8px 0 12px;font-size:.97rem}
+.photo.cover{height:auto;max-height:420px;margin-bottom:32px}
+.prose{font-size:1.08rem;line-height:1.75;max-width:70ch}
+.prose h2{font-size:1.7rem;margin:2em 0 .5em}
+.prose h3{font-size:1.3rem;margin:1.6em 0 .4em}
+.prose p{margin:0 0 1.2em;max-width:none}
+.prose ul,.prose ol{margin:0 0 1.2em;padding-left:1.4em}
+.prose li{margin-bottom:.4em}
+.prose img{display:block;max-width:100%;height:auto;border-radius:12px;margin:1.6em 0}
+.prose blockquote{margin:1.6em 0;padding:.2em 0 .2em 1.2em;border-left:3px solid var(--acc);color:var(--mut)}
+.prose a{color:var(--acc)}
+.prose code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.92em}
+.prose pre{background:var(--card);padding:16px;border-radius:12px;overflow:auto}
+.av-photo{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:1px solid var(--line)}
