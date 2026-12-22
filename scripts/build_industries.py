@@ -1,6 +1,8 @@
 """Regenerates the industry pages, the tag list on the Industries view, sitemap.xml and robots.txt.
 Edit GROUPS below, then run:  python3 scripts/build_industries.py   (from the project root)"""
-import re, pathlib, html, json
+import re, sys, pathlib, html, json
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from industry_content import ENRICHED, KENYA_H
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 DOMAIN = "https://solianwolves.com"
@@ -113,18 +115,41 @@ def page(group, intro, mods, name, needs):
     desc = f"Custom {name.lower()} software from The Solian Wolves: {needs[0][0].lower()+needs[0][1:]}, {needs[1][0].lower()+needs[1][1:]} and more. Request a quote."
     url = f"{DOMAIN}/industries/{sl}/"
     ld = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Industries","item":DOMAIN+"/industries/"},{"@type":"ListItem","position":3,"name":name,"item":url}]}, ensure_ascii=False)
+    rich = ENRICHED.get(sl)
+    title = rich["title"] if rich else f"{name} software | The Solian Wolves"
+    if rich: desc = rich["desc"]
+    robots = "" if rich else '<meta name="robots" content="noindex, follow">\n'
+    if rich:
+        cards = lambda items: "".join(f'<div class="card"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in items)
+        faq = "".join(f'<h3 style="margin:28px 0 8px">{e(q)}</h3><p style="margin:0">{e(a)}</p>' for q, a in rich["faq"])
+        content = f'''<h1 style="margin-top:16px">{e(rich["h1"])}</h1>
+<p style="margin:24px 0 0;color:var(--mut);font-size:1.15rem">{e(rich["intro"])}</p>
+{banner(group, name, sl)}
+<div class="sec" style="margin-top:56px"><h2>The problems we solve</h2><div class="grid">{cards(rich["problems"])}</div></div>
+<div class="sec" style="margin-top:56px"><h2>What the system does</h2><div class="grid">{cards(rich["features"])}</div></div>
+<div class="sec" style="margin-top:56px"><h2>A typical day with the system</h2><p>{e(rich["day"])}</p></div>
+<div class="sec" style="margin-top:56px"><h2>{e(KENYA_H)}</h2><p>{e(rich["kenya"])}</p></div>
+<div class="sec" style="margin-top:56px"><h2>Common questions</h2>{faq}</div>'''
+    else:
+        content = f'''<h1 style="margin-top:16px">{e(name)} software</h1>
+<p style="margin:24px 0 0;color:var(--mut);font-size:1.15rem">{intro}</p>
+{banner(group, name, sl)}
+<div class="sec" style="margin-top:56px"><h2>What we can build for you</h2>
+<div class="grid">{''.join(f'<div class="card"><h3>{e(n)}</h3></div>' for n in needs)}</div></div>
+'''
     credit = f'<span class="note" style="width:100%">Photo by {PHOTOS[sl][1]} on Unsplash.</span>\n' if sl in PHOTOS else ''
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(name)} software | The Solian Wolves</title>
+<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+{robots}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Solian Wolves">
-<meta property="og:title" content="{e(name)} software | The Solian Wolves">
+<meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAIN}/images/og.jpg">
@@ -144,17 +169,13 @@ def page(group, intro, mods, name, needs):
 </div></header>
 <main><section class="view on"><div class="wrap">
 <p class="note"><a href="/industries/">All industries</a> &rsaquo; {e(group)}</p>
-<h1 style="margin-top:16px">{e(name)} software</h1>
-<p style="margin:24px 0 0;color:var(--mut);font-size:1.15rem">{intro}</p>
-{banner(group, name, sl)}
-<div class="sec" style="margin-top:56px"><h2>What we can build for you</h2>
-<div class="grid">{''.join(f'<div class="card"><h3>{e(n)}</h3></div>' for n in needs)}</div></div>
+{content}
 <div class="sec" style="margin-top:56px"><h2>ERP modules that fit</h2>
 <div class="tags">{''.join(f'<span>{m}</span>' for m in mods)}</div>
 <p style="margin-top:16px"><a href="/services/">See all services and modules</a></p></div>
 <div class="sec" style="margin-top:56px"><h2>Other {e(group.lower())} businesses</h2>
 <div class="tags">{''.join(f'<a href="/industries/{slug(o)}/">{e(o)}</a>' for o in others)}</div></div>
-<div class="cta"><h2>Let’s build it around your {e(name.lower())}</h2><p>Tell us how you work today and what slows you down. We will reply with a clear plan and quote.</p><a class="btn" href="/contact/">Request a quote</a></div>
+<div class="cta"><h2>Let’s build it around how you work</h2><p>Tell us how you work today and what slows you down. We will reply with a clear plan and quote.</p><a class="btn" href="/contact/">Request a quote</a></div>
 </div></section></main>
 <footer><div class="wrap">
 <span>© <span id="yr"></span> The Solian Wolves Software Company Limited</span>
@@ -170,7 +191,7 @@ for group,intro,mods,items in GROUPS:
     for name,needs in items:
         d=PUB/"industries"/slug(name); d.mkdir(parents=True,exist_ok=True)
         (d/"index.html").write_text(page(group,intro,mods,name,needs.split("|")),encoding="utf-8")
-        urls.append(f"{DOMAIN}/industries/{slug(name)}/")
+        if slug(name) in ENRICHED: urls.append(f"{DOMAIN}/industries/{slug(name)}/")
 
 rows=''.join(f'<div class="ind"><h3>{e(g)}</h3><div class="tags">'+''.join(f'<a href="/industries/{slug(n)}/">{e(n)}</a>' for n,_ in items)+'</div></div>\n' for g,_,_,items in GROUPS)
 idx=PUB/"industries"/"index.html"; s=idx.read_text(encoding="utf-8")

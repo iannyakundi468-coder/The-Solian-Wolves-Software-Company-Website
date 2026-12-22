@@ -27,3 +27,9 @@ Expect `{"ok":true}`, a new row in D1 and an email at hello@solianwolves.com.
 - Posts, sign-in codes, sessions and pictures live in the D1 database (`posts`, `login_codes`, `login_log`, `sessions`, `images`; see `schema.sql`).
 - Public pages `/blog/` and `/blog/<post>/` are built on request by `functions/blog/`. Published posts appear in `/sitemap.xml` automatically (`functions/sitemap.xml.js`).
 - Uses the same `RESEND_API_KEY`, `MAIL_FROM` and the `DB` binding as the quote form. Nothing new to configure.
+
+## Industry pages and Google
+- Eight industry pages have full, original content and are open to Google: grocery store, hardware store, pharmacy, restaurant, hotel, property management, construction and accounting firm. Their text lives in `scripts/industry_content.py`.
+- The other industry pages still exist and are linked from the Industries page, but carry `noindex` and are left out of the sitemap, because a thin templated page can look like low-value content to Google.
+- To open another industry to Google: add an entry for it in `scripts/industry_content.py` (same fields as the others), run `python3 scripts/build_industries.py`, and upload `public` and `functions/_lib/static-urls.js`.
+- Manufacturing is deferred by choice. It is the first group to enrich next.
