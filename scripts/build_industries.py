@@ -94,6 +94,24 @@ GLYPHS = {
 
 # Photo details for pages that use a real photo: page slug -> (alt text, photographer)
 PHOTOS = {
+"beverage-distributor": ("A tall glass of iced drink with lime and mint on a wooden board", None),
+"fast-food": ("A sliced chicken and pineapple pizza on a wooden board", None),
+"hotel": ("A hotel swimming pool beside the sea with sun loungers on a wooden deck", None),
+"guest-house": ("A neatly made bed with patterned cushions and a lit lamp on a bedside table", None),
+"furniture-manufacturing": ("A craftsman carving an ornate wooden bed headboard in a workshop", None),
+"metal-fabrication": ("A worker measuring a metal frame with a tape measure in a fabrication workshop", None),
+"textile-manufacturing": ("Long rows of thread spools on a spinning machine in a textile factory", None),
+"audit-and-certification": ("A calculator and magnifying glass beside a printed chart with gear icons", None),
+"law-firm": ("A bronze statue of Lady Justice holding up a pair of scales", None),
+"talent-acquisition": ("Chess pieces next to wooden blocks that spell the word team", None),
+"marketing-agency": ("A marketer on the phone at a laptop in an open-plan office with a diagram on the wall behind", None),
+"accounting-firm": ("A calculator on printed financial charts on an office desk", None),
+"property-owner-association": ("White house and key icons on a blue background with a hand pointing at them", None),
+"gardening": ("Water pouring from a watering can onto young vegetable plants", None),
+"property-management": ("A person holding a small model house while using a calculator at a desk", None),
+"construction": ("Two construction workers in hard hats tying reinforcement steel on a building site", None),
+"architecture-firm": ("Upward view of a curved modern skyscraper in black and white", None),
+"real-estate-agency": ("A small model house with a set of house keys on a wooden table", None),
 "toy-store": ("A shop window crowded with vintage tin toys, robots and wooden dolls", "George Filippopoulos"),
 "hardware-store": ("Tall wooden shelves of boxed screws and bolts with bamboo ladders leaning against them", "Artem Korolev"),
 "grocery-store": ("Rows of fresh vegetables stacked in crates on supermarket shelves", "NRD"),
@@ -137,7 +155,7 @@ def page(group, intro, mods, name, needs):
 <div class="sec" style="margin-top:56px"><h2>What we can build for you</h2>
 <div class="grid">{''.join(f'<div class="card"><h3>{e(n)}</h3></div>' for n in needs)}</div></div>
 '''
-    credit = f'<span class="note" style="width:100%">Photo by {PHOTOS[sl][1]} on Unsplash.</span>\n' if sl in PHOTOS else ''
+    credit = f'<span class="note" style="width:100%">Photo by {PHOTOS[sl][1]} on Unsplash.</span>\n' if sl in PHOTOS and PHOTOS[sl][1] else ''
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
